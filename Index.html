@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor 💜</title>
+    <style>
+        /* Reset e Configurações Globais */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #05010d;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Efeito de fundo sutil (Grid Neon de Fundo) */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: 
+                linear-gradient(rgba(147, 51, 234, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(147, 51, 234, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Cabeçalho */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: #ffffff;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #b163ff,
+                0 0 20px #b163ff,
+                0 0 40px #8b26e1,
+                0 0 80px #8b26e1;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #a78bfa;
+            text-shadow: 0 0 8px rgba(167, 139, 250, 0.6);
+            font-weight: 300;
+        }
+
+        /* Grid de Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        @media (min-width: 600px) {
+            .cards-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Card Individual */
+        .card {
+            background: rgba(18, 10, 36, 0.8);
+            border: 2px solid #8b26e1;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(139, 38, 225, 0.2), inset 0 0 15px rgba(139, 38, 225, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #d199ff;
+            box-shadow: 0 0 25px rgba(209, 153, 255, 0.45), inset 0 0 10px rgba(139, 38, 225, 0.2);
+        }
+
+        .card h3 {
+            color: #d199ff;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(209, 153, 255, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Conteúdo expansível do Card */
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1), opacity 0.3s ease;
+            opacity: 0;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #e2d6ff;
+        }
+
+        /* Quando o card estiver ativo/aberto */
+        .card.active .card-content {
+            max-height: 1000px;
+            transition: max-height 0.8s cubic-bezier(1, 0, 1, 0), opacity 0.4s ease 0.1s;
+            opacity: 1;
+            margin-bottom: 15px;
+        }
+
+        /* Botão do Card */
+        .card-btn {
+            background: transparent;
+            border: 1px solid #8b26e1;
+            color: #b163ff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            align-self: flex-start;
+            margin-top: auto;
+            text-shadow: 0 0 5px rgba(177, 99, 255, 0.3);
+            box-shadow: 0 0 5px rgba(139, 38, 225, 0.2);
+        }
+
+        .card-btn:hover {
+            background: #8b26e1;
+            color: #ffffff;
+            box-shadow: 0 0 15px #8b26e1;
+        }
+
+        /* Seção de Mensagem Principal (Destaque Pink) */
+        .mensagem-principal {
+            background: rgba(18, 10, 36, 0.5);
+            border-left: 4px solid #ff007f;
+            padding: 20px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.1);
+        }
+
+        .mensagem-principal h2 {
+            color: #ff007f;
+            text-shadow: 0 0 8px rgba(255, 0, 127, 0.5);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .mensagem-principal p {
+            color: #ffd6eb;
+            line-height: 1.6;
+        }
+
+        /* Botão de Ação Inferior */
+        .footer-action {
+            text-align: center;
+        }
+
+        .action-btn {
+            background: linear-gradient(45deg, #8b26e1, #ff007f);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(139, 38, 225, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.6);
+        }
+
+        .surpresa-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.5s ease;
+            opacity: 0;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .surpresa-container.show {
+            max-height: 200px;
+            opacity: 1;
+        }
+
+        .surpresa-texto {
+            font-size: 1.5rem;
+            color: #ff007f;
+            font-weight: bold;
+            text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Para Você ❤️</h1>
+            <p class="subtitle">Um espaço digital com a sua energia e os meus pensamentos.</p>
+        </header>
+
+        <section class="mensagem-principal">
+            <h2>Eu te amo muito 💜</h2>
+            <p>
+                Eu queria criar algo único, que brilhasse tanto quanto você brilha na minha vida. 
+            </p>
+        </section>
+
+        <section class="cards-grid">
+            
+            <div class="card">
+                <h3><span>✨</span> Pensamento Proibido</h3>
+                <div class="card-content">
+                    <p>Seu sorriso devia ser considerado um patrimônio da humanidade. É impossível olhar para ele e não sorrir de volta automaticamente. Você ilumina tudo ao seu redor.</p>
+                </div>
+                <button class="card-btn" onclick="toggleCard(this)">Abrir</button>
+            </div>
+
+            <div class="card">
+                <h3><span>⚡</span> Efeito Colateral</h3>
+                <div class="card-content">
+                    <p>Não sei o que você faz, mas toda vez que recebo uma notificação sua, meu coração erra a batida. É impressionante como a sua simples presença, mesmo de longe, consegue transformar o meu dia inteiro em um instante.</p>
+                </div>
+                <button class="card-btn" onclick="toggleCard(this)">Abrir</button>
+            </div>
+
+            <div class="card">
+                <h3><span>🔮</span> Meu Destino</h3>
+                <div class="card-content">
+                    <p>Se o mundo acabasse hoje, a única coisa que eu faria questão de salvar seria o abraço que a gente dá quando se encontra. É o único lugar do universo onde me sinto 100% seguro.</p>
+                </div>
+                <button class="card-btn" onclick="toggleCard(this)">Abrir</button>
+            </div>
+
+            <div class="card">
+                <h3><span>🔥</span> Conexão Perfeita</h3>
+                <div class="card-content">
+                    <p>Dizem que a perfeição não existe, mas claramente quem inventou essa frase nunca passou cinco minutos conversando com você ou prestando atenção nos seus detalhes.</p>
+                </div>
+                <button class="card-btn" onclick="toggleCard(this)">Abrir</button>
+            </div>
+
+        </section>
+
+        <div class="footer-action">
+            <button class="action-btn" onclick="mostrarSurpresa()">Clique para a Surpresa Final ✨</button>
+            <div id="surpresa" class="surpresa-container">
+                <p class="surpresa-texto">Eu te amo de um jeito que nem o código mais complexo consegue explicar! 🌌💜</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCard(button) {
+            const card = button.parentElement;
+            
+            // Alterna a classe ativa no card atual
+            card.classList.toggle('active');
+            
+            // Altera o texto do botão baseado no estado
+            if (card.classList.contains('active')) {
+                button.textContent = 'Fechar';
+            } else {
+                button.textContent = 'Abrir';
+            }
+        }
+
+        function mostrarSurpresa() {
+            const surpresaDiv = document.getElementById('surpresa');
+            surpresaDiv.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
+
